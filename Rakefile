@@ -188,7 +188,7 @@ desc "Apply the Ansible configurations"
 task :deploy => "ansible/password" do
   cd("ansible") do
     sh("ansible-playbook",
-       "--inventory-file", "../hosts",
+       "--inventory", "../hosts",
        "--vault-password-file", "password",
        "playbook.yml")
   end
