@@ -46,6 +46,11 @@ function RabbitSlide() {
         slide: $.proxy(this.onSlide, this)
     });
     this.$viewerContent.click($.proxy(this.onContentClick, this));
+    // A slide page creates RabbitSlide twice. Only the last one, which
+    // the slider reports to, knows the current page.
+    $(document)
+        .off("keydown.rabbit-slide")
+        .on("keydown.rabbit-slide", $.proxy(this.onKeyDown, this));
     this.applyStyles();
 };
 
@@ -247,6 +252,35 @@ RabbitSlide.prototype = {
         } else {
             this.moveToPrevious();
         }
+    },
+
+    onKeyDown: function(event) {
+        // The focused slider handle already handled this key.
+        if (event.isDefaultPrevented()) {
+            return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+        }
+        if ($(event.target).is("input, textarea, select, [contenteditable]")) {
+            return;
+        }
+
+        // Home/End aren't bound here because they scroll the page.
+        // They work while the slider handle has focus.
+        switch (event.which) {
+        case 37: // Left
+        case 75: // k
+            this.moveToPrevious();
+            break;
+        case 39: // Right
+        case 74: // j
+            this.moveToNext();
+            break;
+        default:
+            return;
+        }
+        event.preventDefault();
     },
 
     onPanoramaImagesStop: function(event, ui) {
