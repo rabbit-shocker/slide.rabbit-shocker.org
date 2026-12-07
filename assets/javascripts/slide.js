@@ -46,11 +46,7 @@ function RabbitSlide() {
         slide: $.proxy(this.onSlide, this)
     });
     this.$viewerContent.click($.proxy(this.onContentClick, this));
-    // A slide page creates RabbitSlide twice. Only the last one, which
-    // the slider reports to, knows the current page.
-    $(document)
-        .off("keydown.rabbit-slide")
-        .on("keydown.rabbit-slide", $.proxy(this.onKeyDown, this));
+    $(document).keydown($.proxy(this.onKeyDown, this));
     this.applyStyles();
 };
 
