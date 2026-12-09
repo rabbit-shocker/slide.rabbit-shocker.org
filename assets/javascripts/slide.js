@@ -207,7 +207,7 @@ RabbitSlide.prototype = {
 
     bindEmbedBox: function() {
         var toggleEmbedBox = $.proxy(function(event) {
-            $("#embed-box").toggle("scale");
+            $("#embed-box").toggleClass("open");
         }, this);
         $("#embed-button").click(toggleEmbedBox);
         $("#embed-box-close").click(toggleEmbedBox);
@@ -234,7 +234,7 @@ RabbitSlide.prototype = {
         $("#permanent-link-use-page").change(updatePermanentLinkURL);
 
         var togglePermanentLinkBox = $.proxy(function(event) {
-            $("#permanent-link-box").toggle("scale");
+            $("#permanent-link-box").toggleClass("open");
         }, this);
         $("#permanent-link-button").click(togglePermanentLinkBox);
         $("#permanent-link-box-close").click(togglePermanentLinkBox);

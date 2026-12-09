@@ -150,7 +150,10 @@
 }
 
 .popup-box () {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.4s, opacity 0.4s, visibility 0s 0.4s;
     z-index: 100;
     position: absolute;
     top: 2em;
@@ -162,6 +165,21 @@
     .rounded-shadow;
     .linear-gradient(315deg, left top, right bottom,
                      #ffaeae, #ff9090);
+
+    &.open {
+        visibility: visible;
+        opacity: 1;
+        transform: scale(1);
+        transition: transform 0.4s, opacity 0.4s, visibility 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &.open {
+            transition: none;
+        }
+    }
 }
 
 .button () {
